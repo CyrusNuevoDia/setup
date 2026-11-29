@@ -64,48 +64,6 @@ if [[ -d "$PNPM_HOME" ]]; then
   esac
 fi
 
-# Try CLI
-# Generate Try's shell function on first use. It needs to run in this shell to change directories.
-if [[ -d /Volumes/Code/Try ]] && (( $+commands[try] )); then
-  try() {
-    local tryBin cacheDir cacheFile cacheKey cachedScript tryScript tmpFile
-    tryBin=$(whence -p try) || return 127
-    cacheDir="${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
-    cacheFile="$cacheDir/try-init.zsh"
-
-    # Include the executable path because Try embeds it in the generated function.
-    cacheKey=$(/usr/bin/cksum < "$tryBin") || return
-    cacheKey="# $tryBin $cacheKey"
-    if [[ -r "$cacheFile" ]]; then
-      cachedScript=$(<"$cacheFile")
-    fi
-
-    if [[ "${cachedScript%%$'\n'*}" == "$cacheKey" ]]; then
-      tryScript=${cachedScript#*$'\n'}
-    else
-      tryScript=$("$tryBin" init /Volumes/Code/Try) || return
-    fi
-
-    # Keep the loader available for a retry if init doesn't produce a function.
-    local loader=${functions[try]}
-    if ! eval "$tryScript" || [[ "${functions[try]}" == "$loader" || -z "${functions[try]}" ]]; then
-      functions[try]=$loader
-      print -u2 'Try did not initialize its shell function.'
-      return 1
-    fi
-
-    if [[ "${cachedScript%%$'\n'*}" != "$cacheKey" ]] &&
-       mkdir -p -- "$cacheDir" && tmpFile=$(mktemp "$cacheDir/try-init.XXXXXXXX"); then
-      if ! { print -r -- "$cacheKey"; print -r -- "$tryScript"; } >| "$tmpFile" ||
-         ! mv -f -- "$tmpFile" "$cacheFile"; then
-        rm -f -- "$tmpFile"
-      fi
-    fi
-
-    try "$@"
-  }
-fi
-
 [[ -r "${XDG_CONFIG_HOME:-$HOME/.config}/setup/zshrc.local" ]] && source "${XDG_CONFIG_HOME:-$HOME/.config}/setup/zshrc.local"
 
 if (( $+functions[_initOmzCompletion] )); then
