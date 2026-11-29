@@ -35,6 +35,26 @@
     {
       "source": "config/zsh/aliases",
       "target": ".aliases"
+    },
+    {
+      "source": "config/claude/CLAUDE.md",
+      "target": ".claude/CLAUDE.md",
+      "mode": "copy-if-missing"
+    },
+    {
+      "source": "config/codex/AGENTS.md",
+      "target": ".codex/AGENTS.md",
+      "mode": "copy-if-missing"
+    },
+    {
+      "source": "config/antigravity/AGENTS.md",
+      "target": ".gemini/AGENTS.md",
+      "mode": "copy-if-missing"
+    },
+    {
+      "source": "config/opencode/AGENTS.md",
+      "target": ".config/opencode/AGENTS.md",
+      "mode": "copy-if-missing"
     }
   ]
 }
