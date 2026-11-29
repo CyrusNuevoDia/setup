@@ -27,8 +27,8 @@ Use Antigravity's model tiers for delegation.
 
 | Model | Cost | Intelligence | Taste | Use for |
 | ----- | ---- | ------------ | ----- | ------- |
-| Hydrogen | 5 | 5 | 7 | Mechanical work such as migrations, data analysis, and read-only surveys |
-| Neon | 4 | 7 | 8 | Most implementation, research that requires judgment, and user-facing work |
+| Hydrogen | 5 | 5 | 6 | Mechanical work such as migrations, data analysis, and read-only surveys |
+| Neon | 4 | 8 | 10 | Most implementation, research that requires judgment, and user-facing work |
 | Carbon | 2 | 9 | 9 | Architecture, cross-module integration, stubborn repairs, and other high-consequence tasks |
 
 - Use Neon or Carbon to review plans and implementations. Give the reviewer the relevant code and requirements so it can make an independent assessment.
