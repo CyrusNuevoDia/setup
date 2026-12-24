@@ -10,10 +10,4 @@ Preview storage cleanup with `bun upkeep/storage.ts --dry-run`. The script check
 
 # Agent history
 
-`history.ts` copies Claude Code, Codex, and Antigravity history to `Traces` on the external volume SilverDisk. The `com.cyrusnuevodia.agent-history-backup` LaunchAgent runs `backup` whenever a volume mounts and daily at noon, does nothing if SilverDisk isn't connected, and logs to `~/Library/Logs/agent-history.log`.
-
-- `bun upkeep/history.ts backup` copies new and changed files. It never deletes from either side, and keeps the earlier copy if a newer version has lost content.
-- `bun upkeep/history.ts offload` previews removing local Codex and Claude sessions idle for 30 days or more. Add `--apply` to remove the ones whose checksums match the volume, or `--days` to change the cutoff. Offloaded sessions can't be opened or resumed until they are restored.
-- `bun upkeep/history.ts restore <text>` copies back sessions whose path contains the text, such as a session ID. It never overwrites a local file.
-
-Antigravity is copied but never offloaded, because forked conversations rely on their parents.
+`history.ts` backs up Claude Code, Codex, and Antigravity history to SilverDisk, and moves old sessions off the Mac on request. See [AGENTS.md](AGENTS.md).
