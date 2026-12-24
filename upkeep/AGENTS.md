@@ -5,7 +5,7 @@ Maintenance scripts for Cyrus's Mac. Two LaunchAgents in `~/Library/LaunchAgents
 | LaunchAgent | Runs | When | Log |
 | --- | --- | --- | --- |
 | `com.cyrusnuevodia.weekly-upkeep` | `brew.sh`, `omz.sh`, `storage.ts --apply --days 14 --json` | Sundays at 9 a.m. | `~/Library/Logs/code-upkeep.log` |
-| `com.cyrusnuevodia.agent-history-backup` | `history.ts backup` | When any volume mounts, and daily at noon | `~/Library/Logs/agent-history.log` |
+| `com.cyrusnuevodia.agent-history-backup` | `history.ts backup` | When any volume mounts, and Saturday nights at midnight (Sunday 00:00) | `~/Library/Logs/agent-history.log` |
 
 `README.md` covers the weekly scripts. The rest of this file covers `history.ts`.
 
